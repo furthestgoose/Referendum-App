@@ -1,0 +1,60 @@
+﻿version: '3.8'
+
+services:
+  # -----------------------------
+  # PostgreSQL Database Service
+  # -----------------------------
+  postgres:
+    image: postgres:16-alpine          # Use lightweight Alpine-based PostgreSQL 16 image
+    container_name: shangrila_postgres
+    environment:
+      POSTGRES_DB: ShangriLa           # Default database name
+      POSTGRES_USER: postgres          # Default username
+      POSTGRES_PASSWORD: ShangriLa     # Default password
+    ports:
+      - "5432:5432"                    # Map container port 5432 to host
+    volumes:
+      - postgres_data:/var/lib/postgresql/data  # Persist database data
+    networks:
+      - shangrila_network              # Connect to custom network
+    healthcheck:                        # Ensure container is ready before other services start
+      test: ["CMD-SHELL", "pg_isready -U postgres"]  # Check if DB is accepting connections
+      interval: 10s                     # How often to run the check
+      timeout: 5s                       # Timeout for each check
+      retries: 5                        # Number of retries before marking unhealthy
+
+  # -----------------------------
+  # Web API Service
+  # -----------------------------
+  web_mobile_cw2_backend:
+    image: web_mobile_cw2_backend
+    container_name: shangrila_api
+    build:
+      context: .                        # Build context (project root)
+      dockerfile: Web_Mobile_CW2_Backend/Dockerfile  # Dockerfile path
+    ports:
+      - "8082:8082"                     # Optional additional port
+      - "8083:8083"                     # Main API port
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development       # Set ASP.NET Core environment
+      - ASPNETCORE_URLS=http://+:8080           # Bind Kestrel server to port 8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=ShangriLa;Username=postgres;Password=ShangriLa;
+    depends_on:
+      postgres:
+        condition: service_healthy       # Ensure DB is healthy before starting API
+    networks:
+      - shangrila_network                # Connect to same network as DB
+    restart: unless-stopped               # Restart policy for container
+
+# -----------------------------
+# Volumes for persistent data
+# -----------------------------
+volumes:
+  postgres_data:
+
+# -----------------------------
+# Custom network for services
+# -----------------------------
+networks:
+  shangrila_network:
+    driver: bridge

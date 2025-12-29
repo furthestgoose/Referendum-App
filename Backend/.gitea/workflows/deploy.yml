@@ -1,0 +1,15 @@
+name: Docker Deploy
+
+on: [push]
+
+jobs:
+  deploy:
+    runs-on: [docker, linux]
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Deploy Docker Compose
+        run: |
+          docker-compose -f docker-compose.yml pull
+          docker-compose -f docker-compose.yml up -d          
+        shell: bash

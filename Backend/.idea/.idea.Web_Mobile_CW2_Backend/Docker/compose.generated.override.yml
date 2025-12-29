@@ -1,0 +1,21 @@
+# This is a generated file. Not intended for manual editing.
+version: "3.8"
+services:
+  web_mobile_cw2_backend:
+    build:
+      context: "/Users/adambyford/RiderProjects/Web_Mobile_CW2_Backend"
+      dockerfile: "Web_Mobile_CW2_Backend/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net9.0/Web_Mobile_CW2_Backend.dll"
+    environment:
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "web_mobile_cw2_backend:dev"
+    ports: []
+    volumes:
+    - "/Users/adambyford/RiderProjects/Web_Mobile_CW2_Backend/Web_Mobile_CW2_Backend:/app:rw"
+    - "/Users/adambyford/RiderProjects/Web_Mobile_CW2_Backend:/src:rw"
+    - "/Users/adambyford/.nuget/packages:/root/.nuget/packages"
+    working_dir: "/app"

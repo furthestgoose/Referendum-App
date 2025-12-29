@@ -1,0 +1,18 @@
+{
+  "configurations" : [
+    {
+      "id" : "AB40BD25-2D3E-4405-95E9-CF7D8036EA6F",
+      "name" : "Configuration 1",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "testTimeoutsEnabled" : true
+  },
+  "testTargets" : [
+
+  ],
+  "version" : 1
+}
